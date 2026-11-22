@@ -1,4 +1,5 @@
-rem MCFLemonSolver needs abLEMON, which conda-forge does not have yet
+:: the whole umbrella is built once, and every output installs its part;
+:: MCFLemonSolver needs abLEMON, which conda-forge does not have yet
 mkdir build
 cd build
 cmake %CMAKE_ARGS% ^
@@ -21,7 +22,4 @@ cmake %CMAKE_ARGS% ^
 if %ERRORLEVEL% neq 0 (type CMakeError.log && exit 1)
 
 cmake --build . --config Release -j%CPU_COUNT%
-if %ERRORLEVEL% neq 0 exit %ERRORLEVEL%
-
-cmake --install . --config Release
 if %ERRORLEVEL% neq 0 exit %ERRORLEVEL%

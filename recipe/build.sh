@@ -1,5 +1,8 @@
 set -ex
+export LDFLAGS=${LDFLAGS//-Wl,--as-needed/}
+export LDFLAGS=${LDFLAGS//-Wl,-dead_strip_dylibs/}
 
+# the whole umbrella is built once, and every output installs its part;
 # MCFLemonSolver needs abLEMON, which conda-forge does not have yet
 mkdir build
 cd build
@@ -21,4 +24,3 @@ cmake ${CMAKE_ARGS} \
     -DCMAKE_DISABLE_FIND_PACKAGE_MiniSat=ON \
     ..
 cmake --build . --config Release -j ${CPU_COUNT}
-cmake --install . --config Release
