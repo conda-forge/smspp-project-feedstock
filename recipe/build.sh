@@ -18,6 +18,9 @@ cmake ${CMAKE_ARGS} \
     -DHiGHS_ROOT=${PREFIX} \
     -DStOpt_ROOT=${PREFIX} \
     -DqpOASES_ROOT=${PREFIX} \
+    -Dproxsuite_ROOT=${PREFIX} \
+    -Dpiqp_ROOT=${PREFIX} \
+    -Dosqp_ROOT=${PREFIX} \
     -DCADICAL_ROOT=${PREFIX} \
     -DCMAKE_DISABLE_FIND_PACKAGE_MiniSat=ON \
     ..
