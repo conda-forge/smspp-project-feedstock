@@ -57,13 +57,11 @@ requirements:
     - highs >=1.10.0
     # the QP solvers of MILPSolver
     - qpoases
-    # ProxSuite and PIQP are header-only here, and the older builds that the
-    # solver may pick are not found by MILPSolver (no CMake configuration of
-    # PIQP before 0.6) or do not compile with MSVC (ProxSuite 0.6)
-    - proxsuite >=0.7
-    - piqp >=0.6
-    # PIQP links BLASFEO
-    - libblasfeo
+    # ProxSuite is header-only here; before 0.7 it does not compile with
+    # MSVC, and from 0.7 on Windows it needs llvm-openmp, which conflicts
+    # with the intel-openmp of msmpi. PIQP is left out: from 0.6, the first
+    # that MILPSolver finds, it needs libmatio, which needs hdf5 1.14
+    - proxsuite >=0.7  # [not (win and mpi == "msmpi")]
     - libosqp
     - libsvm
     # the SAT solver of SATBlock, which conda-forge does not build for Windows
@@ -78,7 +76,6 @@ requirements:
     - winpthreads-devel  # [win and mpi == "impi-devel"]
     - pthreads-win32  # [win and mpi == "msmpi"]
   run:
-    - libblasfeo
     - {{ mpi }}  # [unix]
     - msmpi  # [win and mpi == "msmpi"]
     - impi_rt  # [win and mpi == "impi-devel"]
