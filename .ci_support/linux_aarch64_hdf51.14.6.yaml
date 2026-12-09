@@ -25,7 +25,7 @@ libboost_devel:
 libcurl:
 - '8'
 libnetcdf:
-- 4.9.3
+- 4.10.1
 libsvm:
 - '337'
 mpi:
@@ -38,8 +38,5 @@ openssl:
 - '3.5'
 target_platform:
 - linux-aarch64
-zip_keys:
-- - hdf5
-  - libnetcdf
 zlib:
 - '1'

@@ -11,7 +11,7 @@ cxx_compiler:
 cxx_compiler_version:
 - '2022'
 hdf5:
-- '2'
+- 1.14.6
 libboost_devel:
 - '1.90'
 libnetcdf:
@@ -19,16 +19,13 @@ libnetcdf:
 libsvm:
 - '337'
 mpi:
-- impi-devel
+- msmpi
 mpich:
 - '5'
 openmpi:
 - '5'
 target_platform:
 - win-64
-zip_keys:
-- - hdf5
-  - libnetcdf
 zlib:
 - '1'
 zstd:

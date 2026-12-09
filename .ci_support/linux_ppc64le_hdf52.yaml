@@ -1,35 +1,42 @@
+DOCKER_PLATFORM:
+- linux/amd64
 bzip2:
 - '1'
 c_stdlib:
-- vs
+- sysroot
+c_stdlib_version:
+- '2.17'
 channel_sources:
 - conda-forge
 channel_targets:
 - conda-forge main
 cxx_compiler:
-- vs
+- gxx
 cxx_compiler_version:
-- '2022'
+- '15'
+docker_image:
+- quay.io/condaforge/linux-anvil-x86_64:alma10
 hdf5:
 - '2'
+libaec:
+- '1'
 libboost_devel:
 - '1.90'
+libcurl:
+- '8'
 libnetcdf:
 - 4.10.1
 libsvm:
 - '337'
 mpi:
-- msmpi
+- mpich
 mpich:
 - '5'
 openmpi:
 - '5'
+openssl:
+- '3.5'
 target_platform:
-- win-64
-zip_keys:
-- - hdf5
-  - libnetcdf
+- linux-ppc64le
 zlib:
 - '1'
-zstd:
-- '1.6'
