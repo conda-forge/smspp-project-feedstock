@@ -7,27 +7,26 @@ channel_sources:
 channel_targets:
 - conda-forge main
 cxx_compiler:
-- vs2022
+- vs
+cxx_compiler_version:
+- '2022'
 hdf5:
 - 1.14.6
 libboost_devel:
 - '1.90'
 libnetcdf:
-- 4.9.3
+- 4.10.1
 libsvm:
 - '337'
 mpi:
-- msmpi
+- impi-devel
 mpich:
 - '5'
 openmpi:
 - '5'
 target_platform:
 - win-64
-zip_keys:
-- - hdf5
-  - libnetcdf
 zlib:
 - '1'
 zstd:
-- '1.5'
+- '1.6'

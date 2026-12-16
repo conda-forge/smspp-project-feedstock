@@ -13,7 +13,7 @@ channel_targets:
 cxx_compiler:
 - clangxx
 cxx_compiler_version:
-- '21'
+- '22'
 hdf5:
 - 1.14.6
 libaec:
@@ -23,11 +23,11 @@ libboost_devel:
 libcurl:
 - '8'
 libnetcdf:
-- 4.9.3
+- 4.10.1
 libsvm:
 - '337'
 llvm_openmp:
-- '21'
+- '22'
 macos_machine:
 - arm64-apple-darwin20.0.0
 mpi:
@@ -40,8 +40,5 @@ openssl:
 - '3.5'
 target_platform:
 - osx-arm64
-zip_keys:
-- - hdf5
-  - libnetcdf
 zlib:
 - '1'
