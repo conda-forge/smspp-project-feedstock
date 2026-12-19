@@ -29,7 +29,7 @@ requirements:
     - ninja  # [win]
     # MILPSolver builds a native generator of the HiGHS parameter headers
     # when cross-compiling
-    - highs >=1.10.0  # [build_platform != target_platform]
+    - highs >=1.10.0,<1.16  # [build_platform != target_platform]
     - impi-devel >=2021.18  # [win and mpi == "impi-devel"]
   host:
     - libgomp  # [linux]
