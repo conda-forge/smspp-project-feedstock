@@ -24,6 +24,8 @@ libcurl:
 - '8'
 libnetcdf:
 - 4.10.1
+libosqp:
+- 1.0.0
 libsvm:
 - '337'
 llvm_openmp:
