@@ -54,7 +54,12 @@ requirements:
     - msmpi  # [win and mpi == "msmpi"]
     - impi-devel >=2021.18  # [win and mpi == "impi-devel"]
     # - scip >=9.2.3
-    - highs >=1.10.0
+    # below 1.16 on Windows, where MSBuild takes as a build error the line
+    # that HiGHS 1.16 logs when MILPSolver reads its options past the last
+    # one, and when cross-compiling, where the headers are generated with
+    # the HiGHS of build and must match this one
+    - highs >=1.10.0,<1.16  # [win or build_platform != target_platform]
+    - highs >=1.10.0  # [not win and build_platform == target_platform]
     # the QP solvers of MILPSolver
     - qpoases
     # ProxSuite is header-only here; before 0.7 it does not compile with
