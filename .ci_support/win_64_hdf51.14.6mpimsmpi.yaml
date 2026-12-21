@@ -16,6 +16,8 @@ libboost_devel:
 - '1.90'
 libnetcdf:
 - 4.10.1
+libosqp:
+- 1.0.0
 libsvm:
 - '337'
 mpi:
