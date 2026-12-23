@@ -12,6 +12,8 @@ cxx_compiler_version:
 - '2022'
 hdf5:
 - 1.14.6
+impi_devel:
+- 2021.19.0
 libboost_devel:
 - '1.90'
 libnetcdf:
