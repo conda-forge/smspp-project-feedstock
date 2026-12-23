@@ -87,7 +87,6 @@ requirements:
     - msmpi  # [win and mpi == "msmpi"]
     - impi_rt  # [win and mpi == "impi-devel"]
     - pthreads-win32  # [win and mpi == "msmpi"]
-    - libboost-mpi * mpi_{{ mpi_label }}_*
     - netcdf-cxx4 <=4.3.1  # Versions 4.3.2+ do not ship libnetcdf-cxx4.so.1 leading to runtime errors
 
 test:
