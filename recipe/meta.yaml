@@ -1805,7 +1805,8 @@ outputs:
       string: mpi_{{ mpi_label }}_h{{ PKG_HASH }}_{{ build }}
     requirements:
       host:
-        - {{ mpi }}
+        - {{ mpi }}  # [not (win and mpi == "impi-devel")]
+        - impi-devel >=2021.18,<2021.19  # [win and mpi == "impi-devel"]
       run:
         - {{ pin_subpackage('libsmspp', exact=True) }}
         - {{ pin_subpackage('libsmspp-bkb', exact=True) }}
