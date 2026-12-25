@@ -35,11 +35,7 @@ LIBS = [
       "msmpi  # [win and mpi == \"msmpi\"]",
       "impi-devel >=2021.18  # [win and mpi == \"impi-devel\"]", "bzip2",
       "libgomp  # [linux]", "llvm-openmp  # [osx]"]),
-    ("libsmspp-investment", "InvestmentBlock",
-     ["libsmspp-sddp", "libsmspp-tssb", "libsmspp-ucblock"],
-     ["libboost-mpi", "{{ mpi }}  # [not win]",
-      "msmpi  # [win and mpi == \"msmpi\"]",
-      "impi-devel >=2021.18  # [win and mpi == \"impi-devel\"]"]),
+    ("libsmspp-investment", "InvestmentBlock", ["libsmspp"], []),
     ("libsmspp-svm", "SVMBlock", ["libsmspp"], ["libsvm"]),
     ("libsmspp-sfdcr", "SingleFlowDCRBlock", ["libsmspp"], []),
     # CaDiCaL only: conda-forge has no MiniSat, and no cadical for Windows or
@@ -75,7 +71,7 @@ LIBS = [
 MPI_RUN = ['{{ mpi }}  # [unix]',
            'msmpi  # [win and mpi == "msmpi"]',
            'impi_rt  # [win and mpi == "impi-devel"]']
-MPI_LIBS = {"libsmspp-sddp", "libsmspp-investment"}
+MPI_LIBS = {"libsmspp-sddp"}
 
 SOLVERS = ["libsmspp-lds", "libsmspp-bundle",
            "libsmspp-milp"]
@@ -91,7 +87,8 @@ TOOLS = [
     ("smspp-sddp", ["sddp_solver"], ["libsmspp-ucblock", "libsmspp-sddp"] + SOLVERS,
      [f"sddp_solver -p {EX}/sddp_solver/examples/ SDDPBlock.nc4"]),
     ("smspp-investment", ["investmentblock_solver", "design_converter"],
-     ["libsmspp-investment", "libsmspp-mssb"] + SOLVERS,
+     ["libsmspp-investment", "libsmspp-ucblock", "libsmspp-sddp",
+      "libsmspp-mssb"] + SOLVERS,
      [f"investmentblock_solver {EX}/investmentblock_solver/examples/InvestmentBlockBus.nc4"]),
     ("smspp-svm", ["svm_solver"], ["libsmspp-svm"] + SOLVERS, []),
     ("smspp-mcf", ["mcfblock_solver"],
@@ -108,8 +105,8 @@ TOOLS = [
     ("smspp-sfdcr", ["sfdcrblock_solver"],
      ["libsmspp-sfdcr", "libsmspp-milp"], []),
     ("smspp-tools", ["block_solver", "chgcfg"],
-     ["libsmspp-investment", "libsmspp-mmcf", "libsmspp-mcfclass"]
-     + SOLVERS, []),
+     ["libsmspp-investment", "libsmspp-ucblock", "libsmspp-sddp",
+      "libsmspp-tssb", "libsmspp-mmcf", "libsmspp-mcfclass"] + SOLVERS, []),
 ]
 
 # the tools that take no --help, but only their two arguments
