@@ -17,7 +17,7 @@ cxx_compiler_version:
 docker_image:
 - quay.io/condaforge/linux-anvil-x86_64:alma10
 hdf5:
-- '2'
+- 1.14.6
 libaec:
 - '1'
 libboost_devel:
@@ -26,6 +26,8 @@ libcurl:
 - '8'
 libnetcdf:
 - 4.10.1
+libosqp:
+- 1.0.0
 libsvm:
 - '337'
 mpi:
@@ -37,9 +39,6 @@ openmpi:
 openssl:
 - '3.5'
 target_platform:
-- linux-ppc64le
-zip_keys:
-- - hdf5
-  - libnetcdf
+- linux-64
 zlib:
 - '1'
