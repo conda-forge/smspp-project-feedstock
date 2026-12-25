@@ -110,6 +110,8 @@ outputs:
         - libcurl  # [unix]
         - zlib
         - getopt-win32  # [win]
+      run:
+        - netcdf-cxx4 <=4.3.1
     test:
       commands:
         - test -f ${PREFIX}/lib/cmake/SMS++/SMS++Config.cmake  # [unix]

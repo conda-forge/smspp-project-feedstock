@@ -73,6 +73,10 @@ MPI_RUN = ['{{ mpi }}  # [unix]',
            'impi_rt  # [win and mpi == "impi-devel"]']
 MPI_LIBS = {"libsmspp-sddp"}
 
+# what an output needs at run time beyond the run_exports of its host: the
+# netcdf-cxx4 of the host, since 4.3.2 has no libnetcdf-cxx4.so.1
+RUN = {"libsmspp": ["netcdf-cxx4 <=4.3.1"]}
+
 SOLVERS = ["libsmspp-lds", "libsmspp-bundle",
            "libsmspp-milp"]
 EX = "${PREFIX}/share/SMS++_tools"
@@ -170,13 +174,15 @@ for name, module, needs, reqs in LIBS:
         w(f"        - {{{{ pin_subpackage('{n}', exact=True) }}}}\n")
     for r in externals(needs, reqs):
         w(f"        - {r}\n")
-    if needs or name in MPI_LIBS:
+    if needs or name in MPI_LIBS or name in RUN:
         w("      run:\n")
         for n in closure(needs):
             w(f"        - {{{{ pin_subpackage('{n}', exact=True) }}}}\n")
         if name in MPI_LIBS:
             for r in MPI_RUN:
                 w(f"        - {r}\n")
+        for r in RUN.get(name, []):
+            w(f"        - {r}\n")
     w("    test:\n")
     w("      commands:\n")
     w(f"        - test -f ${{PREFIX}}/lib/cmake/{module}/{module}Config.cmake  # [unix]\n")
