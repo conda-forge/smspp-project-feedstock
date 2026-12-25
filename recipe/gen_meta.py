@@ -31,9 +31,11 @@ LIBS = [
      ["stopt >=5.16  # [unix]",
       "stopt >=6.3 mpi_msmpi_*  # [win and mpi == \"msmpi\"]",
       "stopt >=6.3 mpi_impi_*  # [win and mpi == \"impi-devel\"]",
-      "libboost-mpi", "{{ mpi }}  # [not win]",
+      "libboost-mpi  # [not win]",
+      "libboost-mpi * mpi_{{ mpi_label }}_*  # [win]",
+      "{{ mpi }}  # [not win]",
       "msmpi  # [win and mpi == \"msmpi\"]",
-      "impi-devel >=2021.18  # [win and mpi == \"impi-devel\"]", "bzip2",
+      "impi-devel >=2021.18,<2021.19  # [win and mpi == \"impi-devel\"]", "bzip2",
       "libgomp  # [linux]", "llvm-openmp  # [osx]"]),
     ("libsmspp-investment", "InvestmentBlock", ["libsmspp"], []),
     ("libsmspp-svm", "SVMBlock", ["libsmspp"], ["libsvm"]),
@@ -68,7 +70,11 @@ LIBS = [
 ]
 
 # what an output that links MPI needs at run time, beyond its own modules
-MPI_RUN = ['{{ mpi }}  # [unix]',
+# on Windows the libboost-mpi of the same MPI: build 0 of 1.90 has no label
+# and no dependency on an MPI but links msmpi.dll, and with Intel MPI only
+# 2021.18 has a libboost-mpi 1.90 of its own
+MPI_RUN = ['libboost-mpi * mpi_{{ mpi_label }}_*  # [win]',
+           '{{ mpi }}  # [unix]',
            'msmpi  # [win and mpi == "msmpi"]',
            'impi_rt  # [win and mpi == "impi-devel"]']
 MPI_LIBS = {"libsmspp-sddp"}
