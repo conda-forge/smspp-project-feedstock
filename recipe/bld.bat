@@ -1,5 +1,8 @@
 :: the whole umbrella is built once, and every output installs its part;
-:: MCFLemonSolver needs abLEMON, which conda-forge does not have yet
+:: MCFLemonSolver needs abLEMON, which conda-forge does not have yet;
+:: CPLEX and Gurobi are opened at run time by the releases of MILPSolver
+:: that can, and are not looked for otherwise; SCIP is left out, see
+:: meta.yaml
 mkdir build
 cd build
 cmake %CMAKE_ARGS% ^
@@ -11,6 +14,8 @@ cmake %CMAKE_ARGS% ^
     -DCMAKE_PREFIX_PATH=%LIBRARY_PREFIX% ^
     -DCMAKE_DISABLE_FIND_PACKAGE_CPLEX=ON ^
     -DCMAKE_DISABLE_FIND_PACKAGE_GUROBI=ON ^
+    -DMILPSolver_CPLEX_RUNTIME=ON ^
+    -DMILPSolver_GUROBI_RUNTIME=ON ^
     -DCMAKE_DISABLE_FIND_PACKAGE_SCIP=ON ^
     -DCMAKE_DISABLE_FIND_PACKAGE_PIPS=ON ^
     -DCMAKE_DISABLE_FIND_PACKAGE_Torch=ON ^

@@ -1,5 +1,5 @@
 {% set version = "0.8.0" %}
-{% set build = 1 %}
+{% set build = 2 %}
 {% set mpi_label = mpi|replace("-devel", "") %}
 
 package:
@@ -49,7 +49,9 @@ requirements:
     - {{ mpi }}  # [not win]
     - msmpi  # [win and mpi == "msmpi"]
     - impi-devel >=2021.18  # [win and mpi == "impi-devel"]
-    # - scip >=9.2.3
+    # SCIP 9.2, the version that MILPSolver is tested with: conda-forge has
+    # it for linux-64 and macOS only, and on Windows with an older Boost
+    - scip >=9.2.3,<10  # [linux64 or osx]
     # below 1.16 on Windows, where MSBuild takes as a build error the line
     # that HiGHS 1.16 logs when MILPSolver reads its options past the last
     # one, and when cross-compiling, where the headers are generated with
@@ -803,7 +805,12 @@ outputs:
         - cmake >=3.21
       host:
         - {{ pin_subpackage('libsmspp', exact=True) }}
-        - highs
+        - highs >=1.10.0,<1.16  # [win or build_platform != target_platform]
+        - highs >=1.10.0  # [not win and build_platform == target_platform]
+        - scip >=9.2.3,<10  # [linux64 or osx]
+        - qpoases
+        - proxsuite >=0.7  # [not (win and mpi == "msmpi")]
+        - libosqp
         - libboost-devel
         - eigen
         - netcdf-cxx4 <=4.3.1
@@ -842,7 +849,12 @@ outputs:
         - {{ pin_subpackage('libsmspp-milp', exact=True) }}
         - {{ pin_subpackage('libsmspp', exact=True) }}
         - bzip2
-        - highs
+        - highs >=1.10.0,<1.16  # [win or build_platform != target_platform]
+        - highs >=1.10.0  # [not win and build_platform == target_platform]
+        - scip >=9.2.3,<10  # [linux64 or osx]
+        - qpoases
+        - proxsuite >=0.7  # [not (win and mpi == "msmpi")]
+        - libosqp
         - libboost-devel
         - eigen
         - netcdf-cxx4 <=4.3.1
@@ -881,7 +893,12 @@ outputs:
       host:
         - {{ pin_subpackage('libsmspp-milp', exact=True) }}
         - {{ pin_subpackage('libsmspp', exact=True) }}
-        - highs
+        - highs >=1.10.0,<1.16  # [win or build_platform != target_platform]
+        - highs >=1.10.0  # [not win and build_platform == target_platform]
+        - scip >=9.2.3,<10  # [linux64 or osx]
+        - qpoases
+        - proxsuite >=0.7  # [not (win and mpi == "msmpi")]
+        - libosqp
         - libboost-devel
         - eigen
         - netcdf-cxx4 <=4.3.1
@@ -1145,7 +1162,12 @@ outputs:
         - {{ pin_subpackage('libsmspp-milp', exact=True) }}
         - {{ pin_subpackage('libsmspp', exact=True) }}
         - bzip2
-        - highs
+        - highs >=1.10.0,<1.16  # [win or build_platform != target_platform]
+        - highs >=1.10.0  # [not win and build_platform == target_platform]
+        - scip >=9.2.3,<10  # [linux64 or osx]
+        - qpoases
+        - proxsuite >=0.7  # [not (win and mpi == "msmpi")]
+        - libosqp
         - libboost-devel
         - eigen
         - netcdf-cxx4 <=4.3.1
@@ -1192,7 +1214,12 @@ outputs:
         - {{ pin_subpackage('libsmspp', exact=True) }}
         - {{ pin_subpackage('libsmspp-stochastic', exact=True) }}
         - bzip2
-        - highs
+        - highs >=1.10.0,<1.16  # [win or build_platform != target_platform]
+        - highs >=1.10.0  # [not win and build_platform == target_platform]
+        - scip >=9.2.3,<10  # [linux64 or osx]
+        - qpoases
+        - proxsuite >=0.7  # [not (win and mpi == "msmpi")]
+        - libosqp
         - libboost-devel
         - eigen
         - netcdf-cxx4 <=4.3.1
@@ -1242,7 +1269,12 @@ outputs:
         - {{ pin_subpackage('libsmspp-tssb', exact=True) }}
         - {{ pin_subpackage('libsmspp-stochastic', exact=True) }}
         - bzip2
-        - highs
+        - highs >=1.10.0,<1.16  # [win or build_platform != target_platform]
+        - highs >=1.10.0  # [not win and build_platform == target_platform]
+        - scip >=9.2.3,<10  # [linux64 or osx]
+        - qpoases
+        - proxsuite >=0.7  # [not (win and mpi == "msmpi")]
+        - libosqp
         - libboost-devel
         - eigen
         - netcdf-cxx4 <=4.3.1
@@ -1299,7 +1331,12 @@ outputs:
         - bzip2
         - libgomp  # [linux]
         - llvm-openmp  # [osx]
-        - highs
+        - highs >=1.10.0,<1.16  # [win or build_platform != target_platform]
+        - highs >=1.10.0  # [not win and build_platform == target_platform]
+        - scip >=9.2.3,<10  # [linux64 or osx]
+        - qpoases
+        - proxsuite >=0.7  # [not (win and mpi == "msmpi")]
+        - libosqp
         - libboost-devel
         - eigen
         - netcdf-cxx4 <=4.3.1
@@ -1355,7 +1392,12 @@ outputs:
         - msmpi  # [win and mpi == "msmpi"]
         - impi-devel >=2021.18  # [win and mpi == "impi-devel"]
         - bzip2
-        - highs
+        - highs >=1.10.0,<1.16  # [win or build_platform != target_platform]
+        - highs >=1.10.0  # [not win and build_platform == target_platform]
+        - scip >=9.2.3,<10  # [linux64 or osx]
+        - qpoases
+        - proxsuite >=0.7  # [not (win and mpi == "msmpi")]
+        - libosqp
         - stopt >=5.16  # [unix]
         - stopt >=6.3 mpi_msmpi_*  # [win and mpi == "msmpi"]
         - stopt >=6.3 mpi_impi_*  # [win and mpi == "impi-devel"]
@@ -1411,7 +1453,12 @@ outputs:
         - {{ pin_subpackage('libsmspp', exact=True) }}
         - libsvm
         - bzip2
-        - highs
+        - highs >=1.10.0,<1.16  # [win or build_platform != target_platform]
+        - highs >=1.10.0  # [not win and build_platform == target_platform]
+        - scip >=9.2.3,<10  # [linux64 or osx]
+        - qpoases
+        - proxsuite >=0.7  # [not (win and mpi == "msmpi")]
+        - libosqp
         - libboost-devel
         - eigen
         - netcdf-cxx4 <=4.3.1
@@ -1452,7 +1499,12 @@ outputs:
         - {{ pin_subpackage('libsmspp-mcfclass', exact=True) }}
         - {{ pin_subpackage('libsmspp-milp', exact=True) }}
         - {{ pin_subpackage('libsmspp', exact=True) }}
-        - highs
+        - highs >=1.10.0,<1.16  # [win or build_platform != target_platform]
+        - highs >=1.10.0  # [not win and build_platform == target_platform]
+        - scip >=9.2.3,<10  # [linux64 or osx]
+        - qpoases
+        - proxsuite >=0.7  # [not (win and mpi == "msmpi")]
+        - libosqp
         - libboost-devel
         - eigen
         - netcdf-cxx4 <=4.3.1
@@ -1495,7 +1547,12 @@ outputs:
         - {{ pin_subpackage('libsmspp', exact=True) }}
         - libgomp  # [linux]
         - llvm-openmp  # [osx]
-        - highs
+        - highs >=1.10.0,<1.16  # [win or build_platform != target_platform]
+        - highs >=1.10.0  # [not win and build_platform == target_platform]
+        - scip >=9.2.3,<10  # [linux64 or osx]
+        - qpoases
+        - proxsuite >=0.7  # [not (win and mpi == "msmpi")]
+        - libosqp
         - libboost-devel
         - eigen
         - netcdf-cxx4 <=4.3.1
@@ -1537,7 +1594,12 @@ outputs:
         - {{ pin_subpackage('libsmspp-bkb', exact=True) }}
         - {{ pin_subpackage('libsmspp-mcf', exact=True) }}
         - {{ pin_subpackage('libsmspp', exact=True) }}
-        - highs
+        - highs >=1.10.0,<1.16  # [win or build_platform != target_platform]
+        - highs >=1.10.0  # [not win and build_platform == target_platform]
+        - scip >=9.2.3,<10  # [linux64 or osx]
+        - qpoases
+        - proxsuite >=0.7  # [not (win and mpi == "msmpi")]
+        - libosqp
         - libgomp  # [linux]
         - llvm-openmp  # [osx]
         - libboost-devel
@@ -1586,7 +1648,12 @@ outputs:
         - {{ pin_subpackage('libsmspp-mcf', exact=True) }}
         - {{ pin_subpackage('libsmspp', exact=True) }}
         - bzip2
-        - highs
+        - highs >=1.10.0,<1.16  # [win or build_platform != target_platform]
+        - highs >=1.10.0  # [not win and build_platform == target_platform]
+        - scip >=9.2.3,<10  # [linux64 or osx]
+        - qpoases
+        - proxsuite >=0.7  # [not (win and mpi == "msmpi")]
+        - libosqp
         - libgomp  # [linux]
         - llvm-openmp  # [osx]
         - libboost-devel
@@ -1632,7 +1699,12 @@ outputs:
         - {{ pin_subpackage('libsmspp-sfdcr', exact=True) }}
         - {{ pin_subpackage('libsmspp-milp', exact=True) }}
         - {{ pin_subpackage('libsmspp', exact=True) }}
-        - highs
+        - highs >=1.10.0,<1.16  # [win or build_platform != target_platform]
+        - highs >=1.10.0  # [not win and build_platform == target_platform]
+        - scip >=9.2.3,<10  # [linux64 or osx]
+        - qpoases
+        - proxsuite >=0.7  # [not (win and mpi == "msmpi")]
+        - libosqp
         - libboost-devel
         - eigen
         - netcdf-cxx4 <=4.3.1
@@ -1683,7 +1755,12 @@ outputs:
         - msmpi  # [win and mpi == "msmpi"]
         - impi-devel >=2021.18  # [win and mpi == "impi-devel"]
         - bzip2
-        - highs
+        - highs >=1.10.0,<1.16  # [win or build_platform != target_platform]
+        - highs >=1.10.0  # [not win and build_platform == target_platform]
+        - scip >=9.2.3,<10  # [linux64 or osx]
+        - qpoases
+        - proxsuite >=0.7  # [not (win and mpi == "msmpi")]
+        - libosqp
         - stopt >=5.16  # [unix]
         - stopt >=6.3 mpi_msmpi_*  # [win and mpi == "msmpi"]
         - stopt >=6.3 mpi_impi_*  # [win and mpi == "impi-devel"]
