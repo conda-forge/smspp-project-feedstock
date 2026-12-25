@@ -84,13 +84,13 @@ TOOLS = [
     ("smspp-ucblock", ["ucblock_solver"], ["libsmspp-ucblock"] + SOLVERS,
      [f"ucblock_solver {EX}/ucblock_solver/examples/Bus_Test.nc4"]),
     ("smspp-tssb", ["tssb_solver"],
-     ["libsmspp-ucblock", "libsmspp-tssb"] + SOLVERS,
+     ["libsmspp-ucblock", "libsmspp-mssb", "libsmspp-bds"] + SOLVERS,
      [f"tssb_solver {EX}/tssb_solver/examples/toy_tssb.nc4"]),
     ("smspp-mssb", ["mssb_solver"],
      ["libsmspp-ucblock", "libsmspp-mssb"] + SOLVERS, []),
     ("smspp-sddp", ["sddp_solver"], ["libsmspp-ucblock", "libsmspp-sddp"] + SOLVERS,
      [f"sddp_solver -p {EX}/sddp_solver/examples/ SDDPBlock.nc4"]),
-    ("smspp-investment", ["investmentblock_solver"],
+    ("smspp-investment", ["investmentblock_solver", "design_converter"],
      ["libsmspp-investment", "libsmspp-mssb"] + SOLVERS,
      [f"investmentblock_solver {EX}/investmentblock_solver/examples/InvestmentBlockBus.nc4"]),
     ("smspp-svm", ["svm_solver"], ["libsmspp-svm"] + SOLVERS, []),
@@ -101,16 +101,19 @@ TOOLS = [
      ["libsmspp-bkb", "libsmspp-milp"],
      [f"bkblock_solver {EX}/bkblock_solver/examples/example.txt"]),
     ("smspp-cflb", ["cflblock_solver"],
-     ["libsmspp-cflb", "libsmspp-milp"],
+     ["libsmspp-cflb", "libsmspp-bnx"] + SOLVERS,
      [f"cflblock_solver {EX}/cflblock_solver/examples/example.txt"]),
     ("smspp-mmcf", ["mmcfblock_solver"], ["libsmspp-mmcf"] + SOLVERS,
      [f"mmcfblock_solver {EX}/mmcfblock_solver/examples/small.std"]),
     ("smspp-sfdcr", ["sfdcrblock_solver"],
      ["libsmspp-sfdcr", "libsmspp-milp"], []),
     ("smspp-tools", ["block_solver", "chgcfg"],
-     ["libsmspp-investment", "libsmspp-mcf", "libsmspp-mcfclass"]
+     ["libsmspp-investment", "libsmspp-mmcf", "libsmspp-mcfclass"]
      + SOLVERS, []),
 ]
+
+# the tools that take no --help, but only their two arguments
+NO_HELP = {"design_converter"}
 
 # the libraries are linked without --as-needed, so every one of them has
 # among its DSOs the libraries of all the modules it needs, and the external
@@ -207,7 +210,8 @@ for name, dirs, needs, cmds in TOOLS:
     w("    test:\n")
     w("      commands:\n")
     for d in dirs:
-        w(f"        - smspp_{d} --help\n")
+        if d not in NO_HELP:
+            w(f"        - smspp_{d} --help\n")
     for c in cmds:
         c = "smspp_" + c
         w(f"        - {c}  # [unix]\n")

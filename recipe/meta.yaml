@@ -1207,11 +1207,13 @@ outputs:
         - cmake >=3.21
       host:
         - {{ pin_subpackage('libsmspp-ucblock', exact=True) }}
-        - {{ pin_subpackage('libsmspp-tssb', exact=True) }}
+        - {{ pin_subpackage('libsmspp-mssb', exact=True) }}
+        - {{ pin_subpackage('libsmspp-bds', exact=True) }}
         - {{ pin_subpackage('libsmspp-lds', exact=True) }}
         - {{ pin_subpackage('libsmspp-bundle', exact=True) }}
         - {{ pin_subpackage('libsmspp-milp', exact=True) }}
         - {{ pin_subpackage('libsmspp', exact=True) }}
+        - {{ pin_subpackage('libsmspp-tssb', exact=True) }}
         - {{ pin_subpackage('libsmspp-stochastic', exact=True) }}
         - bzip2
         - highs >=1.10.0,<1.16  # [win or build_platform != target_platform]
@@ -1235,11 +1237,13 @@ outputs:
         - getopt-win32  # [win]
       run:
         - {{ pin_subpackage('libsmspp-ucblock', exact=True) }}
-        - {{ pin_subpackage('libsmspp-tssb', exact=True) }}
+        - {{ pin_subpackage('libsmspp-mssb', exact=True) }}
+        - {{ pin_subpackage('libsmspp-bds', exact=True) }}
         - {{ pin_subpackage('libsmspp-lds', exact=True) }}
         - {{ pin_subpackage('libsmspp-bundle', exact=True) }}
         - {{ pin_subpackage('libsmspp-milp', exact=True) }}
         - {{ pin_subpackage('libsmspp', exact=True) }}
+        - {{ pin_subpackage('libsmspp-tssb', exact=True) }}
         - {{ pin_subpackage('libsmspp-stochastic', exact=True) }}
     test:
       commands:
@@ -1370,7 +1374,7 @@ outputs:
     build:
       string: mpi_{{ mpi_label }}_h{{ PKG_HASH }}_{{ build }}
       script_env:
-        - SMSPP_MODULES=tools/investmentblock_solver
+        - SMSPP_MODULES=tools/investmentblock_solver tools/design_converter
     requirements:
       build:
         - {{ compiler('cxx') }}
@@ -1590,10 +1594,14 @@ outputs:
         - cmake >=3.21
       host:
         - {{ pin_subpackage('libsmspp-cflb', exact=True) }}
+        - {{ pin_subpackage('libsmspp-bnx', exact=True) }}
+        - {{ pin_subpackage('libsmspp-lds', exact=True) }}
+        - {{ pin_subpackage('libsmspp-bundle', exact=True) }}
         - {{ pin_subpackage('libsmspp-milp', exact=True) }}
         - {{ pin_subpackage('libsmspp-bkb', exact=True) }}
         - {{ pin_subpackage('libsmspp-mcf', exact=True) }}
         - {{ pin_subpackage('libsmspp', exact=True) }}
+        - bzip2
         - highs >=1.10.0,<1.16  # [win or build_platform != target_platform]
         - highs >=1.10.0  # [not win and build_platform == target_platform]
         - scip >=9.2.3,<10  # [linux64 or osx]
@@ -1617,6 +1625,9 @@ outputs:
         - getopt-win32  # [win]
       run:
         - {{ pin_subpackage('libsmspp-cflb', exact=True) }}
+        - {{ pin_subpackage('libsmspp-bnx', exact=True) }}
+        - {{ pin_subpackage('libsmspp-lds', exact=True) }}
+        - {{ pin_subpackage('libsmspp-bundle', exact=True) }}
         - {{ pin_subpackage('libsmspp-milp', exact=True) }}
         - {{ pin_subpackage('libsmspp-bkb', exact=True) }}
         - {{ pin_subpackage('libsmspp-mcf', exact=True) }}
@@ -1740,7 +1751,7 @@ outputs:
         - cmake >=3.21
       host:
         - {{ pin_subpackage('libsmspp-investment', exact=True) }}
-        - {{ pin_subpackage('libsmspp-mcf', exact=True) }}
+        - {{ pin_subpackage('libsmspp-mmcf', exact=True) }}
         - {{ pin_subpackage('libsmspp-mcfclass', exact=True) }}
         - {{ pin_subpackage('libsmspp-lds', exact=True) }}
         - {{ pin_subpackage('libsmspp-bundle', exact=True) }}
@@ -1748,6 +1759,8 @@ outputs:
         - {{ pin_subpackage('libsmspp-sddp', exact=True) }}
         - {{ pin_subpackage('libsmspp-tssb', exact=True) }}
         - {{ pin_subpackage('libsmspp-ucblock', exact=True) }}
+        - {{ pin_subpackage('libsmspp-bkb', exact=True) }}
+        - {{ pin_subpackage('libsmspp-mcf', exact=True) }}
         - {{ pin_subpackage('libsmspp', exact=True) }}
         - {{ pin_subpackage('libsmspp-stochastic', exact=True) }}
         - libboost-mpi
@@ -1781,7 +1794,7 @@ outputs:
         - getopt-win32  # [win]
       run:
         - {{ pin_subpackage('libsmspp-investment', exact=True) }}
-        - {{ pin_subpackage('libsmspp-mcf', exact=True) }}
+        - {{ pin_subpackage('libsmspp-mmcf', exact=True) }}
         - {{ pin_subpackage('libsmspp-mcfclass', exact=True) }}
         - {{ pin_subpackage('libsmspp-lds', exact=True) }}
         - {{ pin_subpackage('libsmspp-bundle', exact=True) }}
@@ -1789,6 +1802,8 @@ outputs:
         - {{ pin_subpackage('libsmspp-sddp', exact=True) }}
         - {{ pin_subpackage('libsmspp-tssb', exact=True) }}
         - {{ pin_subpackage('libsmspp-ucblock', exact=True) }}
+        - {{ pin_subpackage('libsmspp-bkb', exact=True) }}
+        - {{ pin_subpackage('libsmspp-mcf', exact=True) }}
         - {{ pin_subpackage('libsmspp', exact=True) }}
         - {{ pin_subpackage('libsmspp-stochastic', exact=True) }}
     test:
